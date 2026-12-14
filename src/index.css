@@ -1,0 +1,370 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', 'Noto Sans KR', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans KR', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b1018;
+    color: #f1f5f9;
+    letter-spacing: 0.01em;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar for commentary and grids */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d131d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273449;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4d6b;
+}
+
+/* Big-play & clutch commentary entry animation (Slide-in + Scale pop + 1s Pulse glow) */
+@keyframes bigplay-slide-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.95);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(2px) scale(1.016);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bigplay-pulse-glow {
+  0% {
+    box-shadow: inset 0 0 0 1px var(--bigplay-glow, rgba(245, 158, 11, 0.7)),
+      0 0 0 0 var(--bigplay-glow-soft, rgba(245, 158, 11, 0.35));
+  }
+  35% {
+    box-shadow: inset 0 0 0 2px var(--bigplay-glow, rgba(245, 158, 11, 0.85)),
+      0 0 20px 2px var(--bigplay-glow-soft, rgba(245, 158, 11, 0.4));
+  }
+  100% {
+    box-shadow: inset 0 0 0 1px transparent, 0 0 0 0 transparent;
+  }
+}
+
+.animate-bigplay-entry {
+  animation:
+    bigplay-slide-pop 0.44s cubic-bezier(0.22, 1, 0.36, 1) both,
+    bigplay-pulse-glow 1.05s ease-out both;
+}
+
+/* 1.2s top-of-field notification toast banner */
+@keyframes field-toast-banner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.92);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.035);
+  }
+  24% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -8px) scale(0.97);
+  }
+}
+
+.animate-field-toast {
+  animation: field-toast-banner 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Postseason & Bowl Broadcast Opening animations (compositor-only transform & opacity) */
+@keyframes broadcast-bg-zoom {
+  0% {
+    transform: scale(1.07);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes broadcast-title-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes broadcast-helmet-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-34px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes broadcast-helmet-right {
+  0% {
+    opacity: 0;
+    transform: translateX(34px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes broadcast-firework-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  28% {
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.38);
+  }
+}
+
+@keyframes broadcast-snow-drift {
+  0% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-24px, 72px, 0);
+    opacity: 0.1;
+  }
+}
+
+@keyframes broadcast-beam-sweep {
+  0% {
+    transform: rotate(-7deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: rotate(7deg);
+    opacity: 0.75;
+  }
+  100% {
+    transform: rotate(-7deg);
+    opacity: 0.45;
+  }
+}
+
+@keyframes broadcast-progress-bar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-broadcast-bg {
+  animation: broadcast-bg-zoom 3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-broadcast-title {
+  animation: broadcast-title-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-broadcast-helmet-left {
+  animation: broadcast-helmet-left 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-broadcast-helmet-right {
+  animation: broadcast-helmet-right 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-broadcast-firework {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: broadcast-firework-burst 1.9s ease-out infinite;
+}
+
+.animate-broadcast-snow {
+  animation: broadcast-snow-drift 2.6s linear infinite;
+}
+
+.animate-broadcast-beam {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: broadcast-beam-sweep 3s ease-in-out infinite;
+}
+
+.animate-broadcast-progress {
+  transform-origin: left center;
+  animation: broadcast-progress-bar 3s linear forwards;
+}
+
+/* Team-colored Championship Celebration animations (compositor-only transform & opacity) */
+@keyframes champ-confetti-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotateZ(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(var(--confetti-sway, 22px), 48vh, 0) rotateZ(190deg) rotateY(180deg);
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--confetti-sway, 22px) * -0.7), 108vh, 0) rotateZ(410deg) rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes champ-spotlight-left {
+  0%, 100% {
+    transform: rotate(-18deg) scaleY(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: rotate(10deg) scaleY(1.06);
+    opacity: 0.62;
+  }
+}
+
+@keyframes champ-spotlight-right {
+  0%, 100% {
+    transform: rotate(18deg) scaleY(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: rotate(-10deg) scaleY(1.06);
+    opacity: 0.62;
+  }
+}
+
+@keyframes champ-trophy-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) scale(1.03);
+  }
+}
+
+@keyframes champ-burst-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes champ-modal-entrance {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-champ-confetti {
+  animation: champ-confetti-fall var(--confetti-dur, 4.4s) linear var(--confetti-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-champ-spotlight-left {
+  transform-origin: bottom left;
+  animation: champ-spotlight-left 5.2s ease-in-out infinite;
+}
+
+.animate-champ-spotlight-right {
+  transform-origin: bottom right;
+  animation: champ-spotlight-right 5.2s ease-in-out infinite;
+}
+
+.animate-champ-trophy {
+  animation: champ-trophy-float 3.2s ease-in-out infinite;
+}
+
+.animate-champ-burst {
+  animation: champ-burst-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-champ-modal {
+  animation: champ-modal-entrance 0.48s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-broadcast-bg,
+  .animate-broadcast-title,
+  .animate-broadcast-helmet-left,
+  .animate-broadcast-helmet-right,
+  .animate-broadcast-firework,
+  .animate-broadcast-snow,
+  .animate-broadcast-beam,
+  .animate-champ-confetti,
+  .animate-champ-spotlight-left,
+  .animate-champ-spotlight-right,
+  .animate-champ-trophy,
+  .animate-champ-burst,
+  .animate-champ-modal {
+    animation: none !important;
+  }
+}
+
+

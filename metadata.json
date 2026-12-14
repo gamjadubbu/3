@@ -1,0 +1,6 @@
+{
+  "name": "FOOTBALL MANAGER: NFL HEAD COACH SIM",
+  "description": "1인용 NFL 미식축구 감독 전술 시뮬레이터 웹 앱 — 32개 구단, 2D 전술 필드 맵, 실시간 클락 매니지먼트 및 경기 엔진",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
